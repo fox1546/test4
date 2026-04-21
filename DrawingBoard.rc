@@ -1,0 +1,123 @@
+#include "resource.h"
+#include "afxres.h"
+
+LANGUAGE LANG_CHINESE, SUBLANG_CHINESE_SIMPLIFIED
+
+#pragma code_page(936)
+
+IDR_MAINFRAME MENU
+BEGIN
+    POPUP "文件(&F)"
+    BEGIN
+        MENUITEM "新建(&N)\tCtrl+N",           ID_FILE_NEW
+        MENUITEM "打开(&O)\tCtrl+O",           ID_FILE_OPEN
+        MENUITEM SEPARATOR
+        MENUITEM "保存(&S)\tCtrl+S",           ID_FILE_SAVE
+        MENUITEM "另存为(&A)...",              ID_FILE_SAVE_AS
+        MENUITEM SEPARATOR
+        MENUITEM "打印设置(&R)...",            ID_FILE_PRINT_SETUP
+        MENUITEM SEPARATOR
+        MENUITEM "退出(&X)",                    ID_APP_EXIT
+    END
+    POPUP "编辑(&E)"
+    BEGIN
+        MENUITEM "撤销(&Z)\tCtrl+Z",           ID_EDIT_UNDO
+        MENUITEM SEPARATOR
+        MENUITEM "剪切(&T)\tCtrl+X",           ID_EDIT_CUT
+        MENUITEM "复制(&C)\tCtrl+C",           ID_EDIT_COPY
+        MENUITEM "粘贴(&P)\tCtrl+V",           ID_EDIT_PASTE
+    END
+    POPUP "工具(&T)"
+    BEGIN
+        MENUITEM "画笔(&P)",                    ID_TOOLS_PEN, CHECKED
+        MENUITEM "橡皮擦(&E)",                  ID_TOOLS_ERASER
+        MENUITEM SEPARATOR
+        MENUITEM "颜色(&C)...",                 ID_TOOLS_COLOR
+        MENUITEM "线条宽度(&W)...",             ID_TOOLS_LINE_WIDTH
+    END
+    POPUP "帮助(&H)"
+    BEGIN
+        MENUITEM "关于 DrawingBoard(&A)...",   ID_APP_ABOUT
+    END
+END
+
+IDR_MAINFRAME ACCELERATORS
+BEGIN
+    "N",            ID_FILE_NEW,            VIRTKEY, CONTROL
+    "O",            ID_FILE_OPEN,           VIRTKEY, CONTROL
+    "S",            ID_FILE_SAVE,           VIRTKEY, CONTROL
+    "Z",            ID_EDIT_UNDO,           VIRTKEY, CONTROL
+    "X",            ID_EDIT_CUT,            VIRTKEY, CONTROL
+    "C",            ID_EDIT_COPY,           VIRTKEY, CONTROL
+    "V",            ID_EDIT_PASTE,          VIRTKEY, CONTROL
+    VK_DELETE,      ID_EDIT_CUT,            VIRTKEY, SHIFT, NOINVERT
+    VK_DELETE,      ID_EDIT_CLEAR,          VIRTKEY, NOINVERT
+    VK_INSERT,      ID_EDIT_COPY,           VIRTKEY, CONTROL, NOINVERT
+    VK_INSERT,      ID_EDIT_PASTE,          VIRTKEY, SHIFT, NOINVERT
+END
+
+STRINGTABLE
+BEGIN
+    IDR_MAINFRAME           "DrawingBoard\n\nDrawingBoard\n\n\nDrawingBoard.Document\nDrawingBoard.Document"
+    IDR_DrawingTYPE         "\nDrawingBoard\n\nDrawingBoard 文件\n\nDrawingBoard.Document\nDrawingBoard.Document"
+END
+
+STRINGTABLE
+BEGIN
+    ID_FILE_NEW             "创建新文档\n创建新文档"
+    ID_FILE_OPEN            "打开现有文档\n打开现有文档"
+    ID_FILE_SAVE            "保存当前文档\n保存当前文档"
+    ID_FILE_SAVE_AS         "将文档保存到新文件\n将文档保存到新文件"
+    ID_FILE_PRINT_SETUP     "更改页面和打印机选项\n更改页面和打印机选项"
+    ID_APP_EXIT             "退出应用程序\n退出应用程序"
+    ID_EDIT_UNDO            "撤销上一次操作\n撤销上一次操作"
+    ID_EDIT_CUT             "剪切选定内容并放置到剪贴板\n剪切选定内容并放置到剪贴板"
+    ID_EDIT_COPY            "复制选定内容并放置到剪贴板\n复制选定内容并放置到剪贴板"
+    ID_EDIT_PASTE           "从剪贴板粘贴\n从剪贴板粘贴"
+    ID_APP_ABOUT            "显示程序信息、版本号和版权\n显示程序信息、版本号和版权"
+END
+
+STRINGTABLE
+BEGIN
+    ID_TOOLS_PEN            "画笔工具\n使用画笔工具绘图"
+    ID_TOOLS_ERASER         "橡皮擦工具\n使用橡皮擦工具擦除"
+    ID_TOOLS_COLOR          "选择颜色\n选择画笔颜色"
+    ID_TOOLS_LINE_WIDTH     "选择线条宽度\n选择画笔线条宽度"
+END
+
+IDD_ABOUTBOX DIALOGEX 0, 0, 235, 55
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "关于 DrawingBoard"
+FONT 9, "MS Shell Dlg", 0, 0, 0x1
+BEGIN
+    LTEXT           "DrawingBoard 1.0 版",IDC_STATIC,14,14,114,8,SS_NOPREFIX
+    LTEXT           "版权所有 (C) 2024",IDC_STATIC,14,26,114,8
+    DEFPUSHBUTTON   "确定",IDOK,178,7,50,14,WS_GROUP
+END
+
+IDD_NEW_IMAGE DIALOGEX 0, 0, 186, 95
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "新建图片"
+FONT 9, "MS Shell Dlg", 0, 0, 0x1
+BEGIN
+    LTEXT           "宽度(&W):",IDC_STATIC,14,18,34,8
+    EDITTEXT        IDC_EDIT_WIDTH,54,15,40,14,ES_AUTOHSCROLL
+    LTEXT           "像素",IDC_STATIC,100,18,20,8
+    LTEXT           "高度(&H):",IDC_STATIC,14,42,34,8
+    EDITTEXT        IDC_EDIT_HEIGHT,54,39,40,14,ES_AUTOHSCROLL
+    LTEXT           "像素",IDC_STATIC,100,42,20,8
+    DEFPUSHBUTTON   "确定",IDOK,129,7,50,14
+    PUSHBUTTON      "取消",IDCANCEL,129,24,50,14
+END
+
+IDD_LINE_WIDTH DIALOGEX 0, 0, 186, 60
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "线条宽度"
+FONT 9, "MS Shell Dlg", 0, 0, 0x1
+BEGIN
+    LTEXT           "宽度(&W):",IDC_STATIC,14,18,34,8
+    EDITTEXT        IDC_EDIT_LINE_WIDTH,54,15,40,14,ES_AUTOHSCROLL
+    LTEXT           "像素",IDC_STATIC,100,18,20,8
+    DEFPUSHBUTTON   "确定",IDOK,129,7,50,14
+    PUSHBUTTON      "取消",IDCANCEL,129,24,50,14
+END
