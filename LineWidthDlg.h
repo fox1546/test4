@@ -1,6 +1,8 @@
 #pragma once
 
-class CLineWidthDlg : public CDialogEx
+#include "resource.h"
+
+class CLineWidthDlg : public CDialog
 {
     DECLARE_DYNAMIC(CLineWidthDlg)
 

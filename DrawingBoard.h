@@ -1,7 +1,7 @@
 #pragma once
 
 #ifndef __AFXWIN_H__
-    #error "在包含此文件之前包含 'stdafx.h' 以生成 PCH"
+    #error "include 'stdafx.h' before including this file for PCH"
 #endif
 
 #include "resource.h"

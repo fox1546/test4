@@ -2,10 +2,10 @@
 #include "DrawingBoard.h"
 #include "LineWidthDlg.h"
 
-IMPLEMENT_DYNAMIC(CLineWidthDlg, CDialogEx)
+IMPLEMENT_DYNAMIC(CLineWidthDlg, CDialog)
 
 CLineWidthDlg::CLineWidthDlg(CWnd* pParent)
-    : CDialogEx(CLineWidthDlg::IDD, pParent)
+    : CDialog(CLineWidthDlg::IDD, pParent)
     , m_nLineWidth(3)
 {
 }
@@ -16,17 +16,17 @@ CLineWidthDlg::~CLineWidthDlg()
 
 void CLineWidthDlg::DoDataExchange(CDataExchange* pDX)
 {
-    CDialogEx::DoDataExchange(pDX);
+    CDialog::DoDataExchange(pDX);
     DDX_Text(pDX, IDC_EDIT_LINE_WIDTH, m_nLineWidth);
     DDV_MinMaxInt(pDX, m_nLineWidth, 1, 100);
 }
 
-BEGIN_MESSAGE_MAP(CLineWidthDlg, CDialogEx)
+BEGIN_MESSAGE_MAP(CLineWidthDlg, CDialog)
 END_MESSAGE_MAP()
 
 BOOL CLineWidthDlg::OnInitDialog()
 {
-    CDialogEx::OnInitDialog();
+    CDialog::OnInitDialog();
 
     return TRUE;
 }
