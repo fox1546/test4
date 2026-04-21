@@ -9,7 +9,7 @@
 #endif
 
 BEGIN_MESSAGE_MAP(CDrawingBoardApp, CWinApp)
-    ON_COMMAND(ID_APP_ABOUT, &CWinApp::OnAppAbout)
+    ON_COMMAND(ID_APP_ABOUT, OnAppAbout)
     ON_COMMAND(ID_FILE_NEW, &CWinApp::OnFileNew)
     ON_COMMAND(ID_FILE_OPEN, &CWinApp::OnFileOpen)
     ON_COMMAND(ID_FILE_PRINT_SETUP, &CWinApp::OnFilePrintSetup)
@@ -27,7 +27,7 @@ BOOL CDrawingBoardApp::InitInstance()
 
     CWinApp::InitInstance();
 
-    SetRegistryKey(_T("本地应用程序向导生成的本地应用程序"));
+    SetRegistryKey(_T("Local AppWizard-Generated Applications"));
     LoadStdProfileSettings(4);
 
     CSingleDocTemplate* pDocTemplate;
@@ -59,4 +59,36 @@ int CDrawingBoardApp::ExitInstance()
 {
     Gdiplus::GdiplusShutdown(m_gdiplusToken);
     return CWinApp::ExitInstance();
+}
+
+class CAboutDlg : public CDialog
+{
+public:
+    CAboutDlg();
+
+    enum { IDD = IDD_ABOUTBOX };
+
+protected:
+    virtual void DoDataExchange(CDataExchange* pDX);
+
+protected:
+    DECLARE_MESSAGE_MAP()
+};
+
+CAboutDlg::CAboutDlg() : CDialog(CAboutDlg::IDD)
+{
+}
+
+void CAboutDlg::DoDataExchange(CDataExchange* pDX)
+{
+    CDialog::DoDataExchange(pDX);
+}
+
+BEGIN_MESSAGE_MAP(CAboutDlg, CDialog)
+END_MESSAGE_MAP()
+
+void CDrawingBoardApp::OnAppAbout()
+{
+    CAboutDlg aboutDlg;
+    aboutDlg.DoModal();
 }

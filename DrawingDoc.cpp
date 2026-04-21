@@ -83,10 +83,10 @@ BOOL CDrawingDoc::SaveModified()
     if (strPathName.IsEmpty())
     {
         CString strFilter;
-        strFilter = _T("位图文件 (*.bmp)|*.bmp|")
-                    _T("JPEG 文件 (*.jpg)|*.jpg|")
-                    _T("PNG 文件 (*.png)|*.png|")
-                    _T("所有文件 (*.*)|*.*||");
+        strFilter = _T("Bitmap Files (*.bmp)|*.bmp|")
+                    _T("JPEG Files (*.jpg)|*.jpg|")
+                    _T("PNG Files (*.png)|*.png|")
+                    _T("All Files (*.*)|*.*||");
 
         CFileDialog dlg(FALSE, _T("bmp"), NULL,
             OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT,

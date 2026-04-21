@@ -34,6 +34,11 @@ public:
     BOOL LoadImage(LPCTSTR lpszPathName);
     BOOL SaveImage(LPCTSTR lpszPathName);
 
+#ifdef _DEBUG
+    virtual void AssertValid() const;
+    virtual void Dump(CDumpContext& dc) const;
+#endif
+
 protected:
     ToolType m_eCurrentTool;
     COLORREF m_crPenColor;

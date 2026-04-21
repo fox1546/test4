@@ -206,13 +206,32 @@ void CDrawingView::SaveAsJpg(LPCTSTR lpszPathName)
     memDC.CreateCompatibleDC(&dc);
     CBitmap* pOldBitmap = memDC.SelectObject(m_pBitmap);
 
-    Gdiplus::Bitmap bitmap(m_nImageWidth, m_nImageHeight, &memDC);
+    BITMAP bm;
+    m_pBitmap->GetBitmap(&bm);
+    
+    BITMAPINFOHEADER bi = {0};
+    bi.biSize = sizeof(BITMAPINFOHEADER);
+    bi.biWidth = m_nImageWidth;
+    bi.biHeight = -m_nImageHeight;
+    bi.biPlanes = 1;
+    bi.biBitCount = 32;
+    bi.biCompression = BI_RGB;
+
+    DWORD dwSize = ((m_nImageWidth * 4 + 3) & ~3) * m_nImageHeight;
+    HGLOBAL hMem = GlobalAlloc(GMEM_MOVEABLE, dwSize);
+    LPVOID pBits = GlobalLock(hMem);
+    
+    GetDIBits(memDC.m_hDC, (HBITMAP)*m_pBitmap, 0, m_nImageHeight, pBits, (BITMAPINFO*)&bi, DIB_RGB_COLORS);
+
+    Gdiplus::Bitmap bitmap(m_nImageWidth, m_nImageHeight, m_nImageWidth * 4, PixelFormat32bppARGB, (BYTE*)pBits);
     CLSID clsid;
     GetEncoderClsid(L"image/jpeg", &clsid);
 
     CStringW strPath(lpszPathName);
     bitmap.Save(strPath, &clsid, NULL);
 
+    GlobalUnlock(hMem);
+    GlobalFree(hMem);
     memDC.SelectObject(pOldBitmap);
 }
 
@@ -226,13 +245,29 @@ void CDrawingView::SaveAsPng(LPCTSTR lpszPathName)
     memDC.CreateCompatibleDC(&dc);
     CBitmap* pOldBitmap = memDC.SelectObject(m_pBitmap);
 
-    Gdiplus::Bitmap bitmap(m_nImageWidth, m_nImageHeight, &memDC);
+    BITMAPINFOHEADER bi = {0};
+    bi.biSize = sizeof(BITMAPINFOHEADER);
+    bi.biWidth = m_nImageWidth;
+    bi.biHeight = -m_nImageHeight;
+    bi.biPlanes = 1;
+    bi.biBitCount = 32;
+    bi.biCompression = BI_RGB;
+
+    DWORD dwSize = ((m_nImageWidth * 4 + 3) & ~3) * m_nImageHeight;
+    HGLOBAL hMem = GlobalAlloc(GMEM_MOVEABLE, dwSize);
+    LPVOID pBits = GlobalLock(hMem);
+    
+    GetDIBits(memDC.m_hDC, (HBITMAP)*m_pBitmap, 0, m_nImageHeight, pBits, (BITMAPINFO*)&bi, DIB_RGB_COLORS);
+
+    Gdiplus::Bitmap bitmap(m_nImageWidth, m_nImageHeight, m_nImageWidth * 4, PixelFormat32bppARGB, (BYTE*)pBits);
     CLSID clsid;
     GetEncoderClsid(L"image/png", &clsid);
 
     CStringW strPath(lpszPathName);
     bitmap.Save(strPath, &clsid, NULL);
 
+    GlobalUnlock(hMem);
+    GlobalFree(hMem);
     memDC.SelectObject(pOldBitmap);
 }
 
