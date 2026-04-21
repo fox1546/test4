@@ -1,6 +1,8 @@
 #pragma once
 
-class CNewImageDlg : public CDialogEx
+#include "resource.h"
+
+class CNewImageDlg : public CDialog
 {
     DECLARE_DYNAMIC(CNewImageDlg)
 
